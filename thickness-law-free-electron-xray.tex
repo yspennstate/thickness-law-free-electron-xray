@@ -1,0 +1,791 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{array,booktabs,longtable}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{placeins}
+\usepackage[titletoc,title]{appendix}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.75}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\usepackage[nosort]{cleveref}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\hypersetup{pdftitle={Electron scattering and the thickness dependence of free-electron X-ray emission from crystalline films},pdfauthor={Yitzchak Shmalo}}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\crefname{section}{Section}{Sections}
+\crefname{appendix}{Appendix}{Appendices}
+\crefname{theorem}{Theorem}{Theorems}
+\crefname{proposition}{Proposition}{Propositions}
+\crefname{figure}{Figure}{Figures}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\uu}{\mathbf u}
+\newcommand{\nn}{\mathbf n}
+\newcommand{\gv}{\mathbf g}
+\newcommand{\kv}{\mathbf k}
+\newcommand{\vv}{\mathbf v}
+\newcommand{\pe}{\hat{\mathbf e}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\df}[1]{\phantomsection\label{#1}}
+
+\title{Electron scattering and the thickness dependence of free-electron X-ray emission from crystalline films}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and
+Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research
+Partnership).}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The X-ray yield of free electrons in van der Waals crystals grows more slowly than the thickness, and
+simulations predict that it saturates. At constant electron energy, without absorption and with nearly grazing flights cut off, we show that the
+incoherent segment model behind those simulations is a linear transport problem with an explicit emission weight, up to at most one
+boundary term for each electron. In our tests the estimated mean bound on that term was equivalent to about $1$--$2$~nm of beam
+path at line centre, for an energy-dispersive detector. In the transport problem the yield starts linearly and, with a finite
+electron range, saturates, on a length that depends on the detection bandwidth. With no fitted parameter our lengths for graphite
+and h-BN differ from published simulated values, read from a figure, by at most about $9\%$. If crystal electrons respond as free, the parametric and
+coherent bremsstrahlung amplitudes add at every beam energy, although some deposited simulated fluxes are closer to their
+difference. A relative thick h-BN measurement can decide: the predicted yield within two detector widths of the line,
+at $300$~keV over $30$~keV, is $1.3$ if the amplitudes add and $2.4$ if they subtract.
+\end{abstract}
+\noindent\textbf{Keywords:} parametric X-ray radiation; coherent bremsstrahlung; free-electron sources; electron transport.
+
+\section{Introduction}\label{sec:intro}
+A beam of free electrons passing through a crystal produces quasi-monochromatic X rays by two mechanisms. In parametric X-ray
+radiation the Coulomb field of the electron polarises the periodic electron density. In coherent bremsstrahlung the electron is
+accelerated by the periodic potential~\cite{Uberall,TerMik,BFU}. The photon energy is fixed by the beam energy, the layer spacing and the direction of
+observation, which makes the effect attractive for compact tunable sources~\cite{WongSource}. Shentcis \emph{et al.}~\cite{Shentcis}
+demonstrated tunable X rays from van der Waals materials in an electron microscope, and the role of the lattice recoil in such
+emission was measured in~\cite{Huang}. Pramanik \emph{et al.}~\cite{Pram} demonstrated
+water-window X rays from van der Waals materials in an electron microscope. Zhai \emph{et al.}~\cite{Zhai} showed that bulk crystals
+driven by the same table-top energies give strongly enhanced output, and compared their experiments carefully with a theory that
+combines the emission formulas with Monte Carlo trajectories from CASINO~\cite{Drouin}.
+
+Their work raises a natural question. In both studies the yield grows more slowly than the thickness $l$. Ref.~\cite{Pram} reports
+this sublinear growth and relates the flux to an interaction length, the distance an electron travels before its photon energy moves
+by $1\%$ from the line, raised to a power close to $3/4$. Ref.~\cite{Zhai} fits the intensity by $I_s(1-e^{-l/L})$, with a
+saturation value $I_s$, and plots the interaction length $L$ against beam energy. What determines these laws, and can they be
+obtained without simulating trajectories?
+
+We prove that the yield of this model is a path integral of an explicit weight along the trajectory, up to a small boundary
+term. In the model of~\cite{Pram,Zhai} each straight flight of an electron, in
+direction $\uu$, radiates independently, and the flights end at elastic collisions, which occur as a Poisson process. Let $q(\uu)$ be
+the emission coefficient of a flight~\eqref{eq:flight}, $w(\uu)$ the explicit emission rate per unit path length defined
+in~\eqref{eq:weight}, $\sigma$ the width of the detector response and $\beta=v/c$ the electron speed.
+
+\begin{theorem}\label{thm:reduction}
+At constant electron energy, without absorption and with the cut-off of \cref{sec:emission}, the expected detected yield of the segment sum for a film of finite thickness
+equals
+\begin{equation}\label{eq:reduction}
+\E\int_0^{s_*}w(\uu(s))\,ds+R,\qquad
+|R|\le\E\Bigl[\frac{2\hbar^2q(\uu_*)}{\sigma^2(1-\beta\,\uu_*\cdot\nn)^2}\,\ind\{\text{the electron leaves the film}\}\Bigr],
+\end{equation}
+where $\uu(s)$ is the direction after path length $s$, $s_*$ the path length at which the electron leaves the film, $\uu_*$ its
+direction then, and $\nn$ the direction of observation. In an infinite medium there is no error term: for every $N$ the first $N$
+flights give exactly the expected integral of $w$ over the path they cover.
+\end{theorem}
+
+The bound has at most one term for each electron, however many collisions it makes. In our constant-energy tests its
+estimated mean was equivalent to about $1$--$2$~nm of incident-beam path at line centre, for an energy-dispersive detector
+(\cref{sec:reduction}). At very small thickness the segment sum grows like $l^2$, since a short flight has not yet formed its line.
+Three consequences follow for the path integral. It is linear at small thickness, and with a finite electron range it saturates,
+so any fitted power law is a property of the chosen window (\cref{thm:thickness}). When
+the paths are mostly forward the yield is an explicit series, whose first two derivatives at $l=0$ give the emission weight and a
+scattering length (\cref{prop:series}); this length, like the fitted one, belongs to a detection bandwidth and acceptance
+(\cref{sec:length}). The level of the yield depends on the relative sign of the two amplitudes, which is $+1$ (\cref{prop:sign}).
+The authors of~\cite{Zhai} deposited the data of their figures~\cite{Data}, and \cref{sec:amplitude} compares them with our
+calculation.
+
+The model and that sign are in \cref{sec:model}, the reduction in \cref{sec:reduction} and the thickness dependence in
+\cref{sec:thickness}. \Cref{sec:numerics} tests these statements against direct simulation and the published values and draws the
+consequences for source design. Open problems are in \cref{sec:open} and the proofs in \cref{app:proofs}. The symbols are collected in
+the table of notation at the end.
+
+Multiple scattering of the radiating electron is a long-standing ingredient of the theory of parametric radiation from relativistic
+electrons, where a small-angle spread of directions broadens the angular pattern and the line
+\cite{Potylitsin,ShulgaTabrizi}, and where its influence can also be suppressed kinematically~\cite{Batrakov}. At tens of
+kilovolts the situation is different: collisions deflect the electron through large angles many times within the thickness that
+matters. Parametric radiation and coherent bremsstrahlung from nonrelativistic electrons, and their interference, were treated
+in~\cite{Feranchuk,FerUl}, and the interference of the two mechanisms has been detected with relativistic
+electrons~\cite{Blazhevich,Morok}. Experiments with $50$--$100$~keV electrons on a $410$~nm silicon film observed parametric X-ray
+peaks whose energy follows the beam energy and the rotation of the crystal~\cite{BarExp}; for films thinner than the scattering
+length the line width is expected to be set by the coherent path before multiple scattering. The dependence of parametric radiation
+on crystal thickness with multiple scattering was computed for relativistic electrons in~\cite{Lobko}. Transport of electrons with
+many elastic collisions is classical~\cite{GS,Lewis}; here the emission of each flight is carried into it exactly. The emission
+amplitudes and the model of independent flights are those of~\cite{Feranchuk,Zhai}. To our knowledge, \cref{thm:reduction} with its bound on the exit term has not appeared before.
+
+\section{The model}\label{sec:model}
+
+\subsection{Trajectories}\label{sec:traj}
+The setting is shown in \cref{fig:geometry}. \phantomsection\label{def:E}An electron of kinetic energy $E$ moves in straight flights with unit velocity $\uu$,
+speed $v=\beta c$ ($c$ is the speed of light) and velocity $\vv=v\uu$. Elastic collisions occur at the rate\phantomsection\label{def:gamma} $\Gamma=v/\lambda(E)$ per unit time, where $\lambda$ is the
+elastic mean free path. At a collision the deflection angle $\chi$ has the screened Rutherford distribution~\cite{Moliere}: with
+$\xi=\sin^2(\chi/2)\in[0,1]$, the cross section per atom is
+\begin{equation}\label{eq:rutherford}
+\frac{d\sigma_a}{d\xi}=\frac{\pi Z^2r_e^2(1-\beta^2)}{\beta^4}\,\frac{1}{(\xi+\eta)^2},
+\end{equation}
+where $Z$ is the atomic number, $r_e$ the classical electron radius and $\eta$ the screening parameter of Moli\`ere. \phantomsection\label{def:range}Between
+collisions the energy decreases continuously with the path length $s$ according to the stopping power of Joy and
+Luo~\cite{JoyLuo}, so that $E=E(s)$; we write $\uu(s)$ and $z(s)$ for
+the direction and the depth after path length $s$. The film occupies $0\le z\le l$ and the beam enters at $z=0$ along the normal with
+energy $E_0$. A trajectory ends when it leaves the film through either face, or at the path length $S$ at which its energy has fallen
+to $0.3\,E_0$.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth]
+\fill[black!7] (-3.6,0) rectangle (3.6,-2.6);
+\draw (-3.6,0)--(3.6,0); \draw (-3.6,-2.6)--(3.6,-2.6);
+\foreach \y in {-0.35,-0.7,-1.05,-1.4,-1.75,-2.1,-2.45} {\draw[black!25,very thin] (-3.6,\y)--(3.6,\y);}
+\draw[->,thick] (0,1.3)--(0,0); \node[right] at (0,1.05) {beam};
+\draw[thick,blue!60!black] (0,0)--(0.1,-0.55)--(0.45,-0.9)--(0.35,-1.4)--(1.1,-1.75)--(1.9,-1.8)--(2.2,-1.4)--(2.9,-1.2);
+\foreach \p in {(0.1,-0.55),(0.45,-0.9),(0.35,-1.4),(1.1,-1.75),(1.9,-1.8),(2.2,-1.4)} {\fill[blue!60!black] \p circle (1.3pt);}
+\draw[->,thick,red!70!black] (0.45,-0.9)--(2.2,0.95); \node[right] at (2.2,0.95) {X ray, direction $\nn$};
+\draw[<->] (-3.2,0)--(-3.2,-2.6); \node[left] at (-3.2,-1.3) {$l$};
+\draw[<->] (-2.4,0)--(-2.4,-0.9); \node[right] at (-2.4,-0.45) {$z$};
+\draw[dashed] (-2.4,-0.9)--(0.45,-0.9);
+\draw (0,-0.6) arc (-90:47:0.6);
+\node[right] at (0.6,-0.35) {$\theta_o$};
+\end{tikzpicture}
+\caption{Geometry (schematic). Electrons enter a film of thickness $l$ along the normal to the layers and follow straight flights
+between elastic collisions (dots). Each flight radiates towards $\nn$, at angle $\theta_o$ to the beam; here $\theta_o=119^\circ$,
+so the photon leaves through the entrance face and is partly absorbed on the way.}\label{fig:geometry}
+\end{figure}
+
+\subsection{Emission from one flight}\label{sec:emission}
+\phantomsection\label{def:gv}Let $\gv$ be the reciprocal vector of the layers, of length $g=2\pi/d$ for layer spacing $d$, with the sign chosen so that
+$\uu\cdot\gv\ge0$. A flight with velocity $\vv=v\uu$ radiates near the energy
+\begin{equation}\label{eq:resonance}
+\eps(\uu)=\hbar\omega,\qquad \omega=\frac{\vv\cdot\gv}{1-\beta\,\uu\cdot\nn},\qquad \kv=\frac{\omega}{c}\nn .
+\end{equation}
+\phantomsection\label{def:nn}Here $\nn$ is the direction of observation and $\theta_o$ its angle to the beam.
+\phantomsection\label{def:A}For a polarisation $\pe\perp\nn$ the amplitude is $A_{\pe}=A^{\rm P}_{\pe}+\kappa A^{\rm B}_{\pe}$, with $\kappa=\pm1$ discussed in
+\cref{sec:sign}, the parametric part
+\begin{equation}\label{eq:pxr}
+A^{\rm P}_{\pe}=\frac{e^2f_g}{\epsilon_0 m_e V}\,\frac{\gv\cdot\pe/\omega-\vv\cdot\pe/c^2}{2\kv\cdot\gv+g^2}
+\end{equation}
+and the coherent bremsstrahlung part
+\begin{equation}\label{eq:cb}
+A^{\rm B}_{\pe}=\frac{e^2(Z_g-f_g)}{\epsilon_0 m_e V g^2\gamma\,(\vv\cdot\gv)}
+\Bigl[\{\gv;\pe\}+\{\kv;\gv\}\frac{\vv\cdot\pe}{\vv\cdot\gv}\Bigr],\qquad
+\{\mathbf x;\mathbf y\}=\mathbf x\cdot\mathbf y-\frac{(\vv\cdot\mathbf x)(\vv\cdot\mathbf y)}{c^2}.
+\end{equation}
+Here $-e$ is the electron charge, $m_e$ its mass, $\epsilon_0$ the permittivity of vacuum, $V$ the volume of the unit cell,
+$\gamma=(1-\beta^2)^{-1/2}$, $f_g$ the electron structure factor of the cell for the reflection $\gv$ and $Z_g$ the corresponding
+nuclear sum of atomic numbers, both including the Debye--Waller factor. \phantomsection\label{def:flight}The expected number of photons per unit photon energy $\eps$
+and solid angle $\Omega$ from a flight of duration $T$ is
+\begin{equation}\label{eq:flight}
+\frac{d^2N}{d\eps\,d\Omega}=q(\uu)\,\Bigl|\int_0^Te^{i(\eps-\eps(\uu))(1-\beta\uu\cdot\nn)t/\hbar}\,dt\Bigr|^2,\qquad
+q(\uu)=\frac{\alpha\,\omega}{4\pi^2c^2\hbar}\sum_{\pe}|A_{\pe}|^2,
+\end{equation}
+where $\alpha$ is the fine-structure constant. Since $A_{\pe}$ is a velocity, this is a number of photons per unit energy and solid
+angle. The coefficient $q(\uu)$ grows like $1/|\uu\cdot\gv|$ as a flight turns parallel to the layers, and its average over directions
+diverges logarithmically. Such a flight has its line far below the detected energies, and first-order perturbation theory about a
+straight path does not describe it, since the electron is then guided by the layers. We therefore multiply $q$ by a
+cut-off\phantomsection\label{def:cut} in $|\uu\cdot\gv|/g$, equal to zero below $\mu_c/2$, to one above $\mu_c$ and continuous
+and increasing between, and the statements below refer to the model with a fixed $\mu_c>0$. The computations reported here are
+made without the cut-off, so they are finite samples of a model whose exact mean is infinite; their only guard is a floor of
+$10^3$~s$^{-1}$ on two frequencies that appear as denominators, which no sampled flight comes near. The cut-off makes little
+difference to them: for graphite at $10$, $25$ and $300$~keV, raising $\mu_c$ from $10^{-6}$ to $0.03$ changes the intensities of
+the series by less than $0.1\%$, and at $25$~keV a Monte Carlo run with $\mu_c=0.03$ differs from one without a cut-off by less
+than $10^{-5}$ of the intensity. Flights are added
+incoherently.\phantomsection\label{def:detector} The detector resolution and the spread of observation angles are represented
+by a Gaussian $K_{\sigma}$ of standard deviation $\sigma$ in photon energy, with which~\eqref{eq:flight} is convolved. A photon
+emitted at depth $z$ survives with probability $e^{-\mu' z}$, where $\mu'=\mu(\eps)/|\cos\theta_o|$ and $\mu$ is the X-ray
+attenuation coefficient~\cite{NIST}, extrapolated as a power law below $1$~keV.\phantomsection\label{def:Jseg} We write $J_{\rm seg}(l)$ for the expected number of detected photons per electron, summed over flights, per unit
+energy and solid angle. The peak intensity $I(l)$ is the maximum over $\eps$ of this number (for the solver and the series of
+\cref{sec:numerics}, of the path form~\eqref{eq:J}), multiplied by the detector solid angle and
+by the number of electrons per second in a current of $1$~nA. Its unit is photons eV$^{-1}$\,s$^{-1}$\,nA$^{-1}$. The form~\eqref{eq:cb} has the normalisation and Lorentz
+structure of the amplitude used in~\cite{Zhai}.
+
+\subsection{The relative sign of the two amplitudes}\label{sec:sign}
+The yield contains $|A_{\pe}|^2$, so the interference of the two mechanisms depends on $\kappa$.
+\begin{proposition}\label{prop:sign}
+To first order in the Fourier component $\gv$ of the crystal, and with the crystal electrons responding as free electrons (the
+approximation behind~\eqref{eq:pxr}, valid for photon energies well above their binding energies), the parametric and coherent
+bremsstrahlung amplitudes add at every beam energy: $\kappa=+1$.
+\end{proposition}
+
+The proof, in \cref{app:sign}, computes the current of the incident electron accelerated in the potential of the screened nuclei
+and the current of the crystal electrons driven by the field of the incident electron. As a check, for $\beta\to0$ and
+$\omega\ll cg$ the ratio $A^{\rm B}_{\pe}/A^{\rm P}_{\pe}$ tends to $(Z_g-f_g)/f_g>0$, and the sum is the amplitude of an electron
+in the field of the bare nuclei, as it must be, since forces between electrons cancel in the total momentum of all electrons. For a single atom the corresponding
+statement is known: well above the binding energies the static and polarisation amplitudes of a fast electron add up to
+bremsstrahlung on the bare nucleus~\cite{KorolSol}. The photon energies used below, $0.65$--$2.1$~keV, lie above the $K$
+edges of boron, carbon and nitrogen, although for nitrogen at the lowest beam energy not far above. The
+choice matters. For graphite the two choices differ in saturation intensity by a factor between $3.0$ at $10$~keV and $1.2$ at
+$300$~keV.
+
+\section{Reduction to a transport problem}\label{sec:reduction}
+In this section the energy is constant, so $\Gamma$, $q$ and $\eps(\uu)$ depend only on the direction. Collisions broaden each line.
+Define the emission rate per unit path length
+\begin{equation}\label{eq:weight}
+w(\uu)=\frac{2\pi\hbar\,q(\uu)}{v\,(1-\beta\uu\cdot\nn)}\;
+\mathcal V\Bigl(\eps-\eps(\uu);\,\sigma,\,\frac{\hbar\Gamma}{1-\beta\uu\cdot\nn}\Bigr),
+\end{equation}
+\phantomsection\label{def:voigt}where $\mathcal V(\cdot\,;\sigma,h)$ is the Voigt profile: the convolution of $K_\sigma$ with the Lorentzian of half width $h$. It is
+nonnegative and bounded. \Cref{thm:reduction} then says that the segment-by-segment sum used in trajectory simulations is a path
+integral of this weight: the collisions enter only through the law of $\uu(s)$ and through the broadening $h$. The proof, in
+\cref{app:reduction}, compares each flight, conditioned on the past, with its expected path length. The only mismatch comes from
+flights cut short by a face, and there is at most one per electron.
+
+For an electron leaving in the direction $\uu$, at zero detuning, the bound in~\eqref{eq:reduction} equals
+$W(\uu)\,\ell_b(\uu)$, where\phantomsection\label{def:W} $W(\uu)=\sqrt{2\pi}\,\hbar q(\uu)/(v\sigma(1-\beta\uu\cdot\nn))$ is the
+emission rate per unit path length of that direction at its own resonance, with the broadening of the detector and without that
+of the collisions, and
+\begin{equation}\label{eq:lb}
+\ell_b=\sqrt{2/\pi}\;\frac{\hbar v}{\sigma(1-\beta\uu\cdot\nn)} .
+\end{equation}
+For graphite with the detector of~\cite{Zhai}, $\ell_b$ in the direction of the beam is between $0.8$ and $1.3$~nm from $10$ to
+$300$~keV. Averaged over electrons and expressed as a length of the incident beam, the bound is\phantomsection\label{def:Beq}
+\[
+B_{\rm eq}=\frac{\E\bigl[\ind\{\text{the electron leaves the film}\}\,W(\uu_*)\,\ell_b(\uu_*)\bigr]}{W(\uu_0)},
+\]
+with $\uu_0$ the direction of the beam. We estimated it for graphite and h-BN films of $30$~nm to $1$~mm at constant energy ($80$
+cases); it lies between $0.8$ and $2.1$~nm. In $74$ cases every simulated electron left the film. In the other six, films of $1$~mm
+at $10$--$30$~keV, between $1.7\%$ and $2.8\%$ had not left after $400{,}000$ collisions and are counted as zero, so those six values
+($1.8$--$1.9$~nm) may be slightly low.
+With energy loss the weight depends on $E(s)$ as well. We then use~\eqref{eq:weight} at the local energy and test the accuracy
+numerically. \Cref{fig:bound} shows the difference and the bound of \cref{thm:reduction} computed on the same trajectories. For films
+of a few nanometres the observed difference comes within $6\%$ of the bound, so the bound cannot be improved by much.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig_bound.pdf}
+\caption{Test of \cref{thm:reduction} for graphite at constant energy, without absorption. (a) Flight-by-flight sum (circles) and path
+integral (lines) on the same $2\times10^4$ trajectories per point. (b) Their difference (symbols) and the bound
+of~\eqref{eq:reduction} (lines).}\label{fig:bound}
+\end{figure}
+
+\section{The thickness dependence}\label{sec:thickness}
+In view of \cref{thm:reduction} we study
+\begin{equation}\label{eq:J}
+J(l)=\E\int_0^{S_l}w\bigl(\uu(s),E(s)\bigr)\,e^{-\mu' z(s)}\,ds ,
+\end{equation}
+\phantomsection\label{def:Sl}where $S_l$ is the smaller of $S$ and the first path length at which the depth $z(s)$ leaves
+$[0,l]$. This is the path form of the yield; at constant energy and without absorption it differs from $J_{\rm seg}$ by the
+boundary term of \cref{thm:reduction}. \phantomsection\label{def:wb}Let $w_{\rm b}=w(\uu_0,E_0)$ be the weight of the unscattered
+beam, of direction $\uu_0$.
+
+\begin{theorem}\label{thm:thickness}
+Suppose that the beam enters along the normal; that $w\ge0$ is bounded, measurable and continuous at $(\uu_0,E_0)$; that
+$0\le\mu'<\infty$; that $E(s)\to E_0$ as $s\to0$; that $\lambda(E(s))$ is bounded below by a positive constant; that deflections
+have a density with respect to solid angle bounded uniformly in the energy; and that $0<S<\infty$. Then
+$J(0)=0$, $J$ is continuous and nondecreasing, $J(l)\le S\sup w$, and
+\begin{equation}\label{eq:slope}
+\lim_{l\to0}\frac{J(l)}{l}=w_{\rm b} .
+\end{equation}
+Consequently, if $w_{\rm b}>0$, the secant exponent
+\begin{equation}\label{eq:secant}
+p(l_1,l_2)=\frac{\ln J(l_2)-\ln J(l_1)}{\ln l_2-\ln l_1}
+\end{equation}
+of the window $[l,2l]$ tends to $1$ as $l\to0$ and to $0$ as $l\to\infty$.
+\end{theorem}
+
+The proof is in \cref{app:thickness}. The saturation comes from the finite range: since $z(s)\le s$, $J(l)=J(S)$ for every
+$l\ge S$. Since $p(l,2l)$ is continuous in $l$, every exponent in $(0,1)$ is realised on some window, and
+no single power law holds at all thicknesses: the exponent seen on a window is a property of the window. \phantomsection\label{def:fit}For the fit $I_s(1-e^{-l/L})$ of~\cite{Zhai} the local
+exponent is
+\begin{equation}\label{eq:local}
+\frac{d\ln I}{d\ln l}=\frac{x}{e^{x}-1},\qquad x=\frac lL,
+\end{equation}
+which equals $3/4$ at $x=0.55$ and $1/2$ at $x=1.26$ (\cref{fig:exponent}a). For example, at $25$~keV in graphite the fitted length
+is $L=459$~nm, so the exponential law gives $I(35\,\mathrm{nm})/I_s=0.073$ and $I(170\,\mathrm{nm})/I_s=0.310$, hence
+$p(35,170)=\ln(0.310/0.073)/\ln(170/35)=0.91$ over that window.
+
+\subsection{Forward paths: a series and two lengths}\label{sec:series}
+If the depth is replaced by the path length, $z=s$, and paths do not leave through the faces, \eqref{eq:J} becomes
+\begin{equation}\label{eq:pathmodel}
+J_f(l)=\int_0^l\Phi(s)\,e^{-\mu' s}\,ds,\qquad\Phi(s)=\E\,w(\uu(s)).
+\end{equation}
+\phantomsection\label{def:wbar}Let $\bar w(\cos\vartheta)$ be the average of $w$ over the azimuth at angle $\vartheta$ to the beam, $P_n$ the Legendre polynomials and
+\begin{equation}\label{eq:moments}
+c_n=\int_{-1}^{1}\bar w(x)P_n(x)\,dx,\qquad\nu_n=n_a\int\bigl(1-P_n(\cos\chi)\bigr)\,d\sigma_a(\chi),
+\end{equation}
+where $n_a$ is the number of atoms per unit volume (a sum over species for a compound).
+
+\begin{proposition}\label{prop:series}
+At constant energy, suppose that $\bar w$ is the sum of its Legendre series and that $\sum_n(2n+1)|c_n|<\infty$. Then, the
+quotient being read as $l$ when its denominator vanishes,
+\begin{equation}\label{eq:series}
+J_f(l)=\sum_{n\ge0}\frac{2n+1}{2}\,c_n\,\frac{1-e^{-(\nu_n+\mu')l}}{\nu_n+\mu'} .
+\end{equation}
+Moreover $J_f'(0)=w_{\rm b}$, and if $w_{\rm b}>0$ then $J_f''(0)=-w_{\rm b}(\mu'+1/L_s)$, where
+\begin{equation}\label{eq:Ls}
+\frac1{L_s}=n_a\int\Bigl(1-\frac{\bar w(\cos\chi)}{w_{\rm b}}\Bigr)\,d\sigma_a(\chi).
+\end{equation}
+\end{proposition}
+
+The proof is in \cref{app:series}. The initial curvature of the thickness curve thus defines a second length,
+\begin{equation}\label{eq:L1}
+L_1=\frac{1}{\mu'+1/L_s},
+\end{equation}
+the value of $L$ that an exponential with the correct first two derivatives would have, defined when $\mu'+1/L_s>0$, as in
+all cases computed. It is a length of the forward model: in the film itself a turned electron covers more path in a thin layer, and
+for a weight that vanishes on nearly grazing directions the scattered term of the curvature of~\eqref{eq:J} at $l=0$ carries a
+factor $1/|\uu\cdot\uu_0|$ which the forward model omits. $L_1$ is obtained from one integral over the deflection angle: $1/L_s$ is
+the initial fractional rate at which collisions lower the expected weight, and for a weight that is constant on a set of
+directions and zero outside it, the rate at which collisions carry the electron out of the set that radiates into the
+detected line. It depends on $\sigma$ through $\bar w$: for a narrower band fewer directions radiate into the line and $L_s$ is
+shorter. It plays the role of the interaction length of~\cite{Pram}, which is defined there by a change of $1\%$ in the photon
+energy, but it is a different quantity. With energy loss, the terms
+of~\eqref{eq:series} become integrals of $c_n(E(s))\exp(-\int_0^s\nu_n(E(t))\,dt-\mu's)$.
+
+\section{Numerical results}\label{sec:numerics}
+We computed $I(l)$ in three ways for graphite and h-BN, using the parameters of~\cite{Zhai}: the (002) reflection,
+$\theta_o=119^\circ$, an angular acceptance of $16.6^\circ$, a solid angle of $0.066$~sr and their detector resolution, with an
+assumed Debye--Waller mean square displacement of $1.1\times10^{-4}$~nm$^2$ for both crystals. The width $\sigma$ is evaluated for the
+unscattered beam; \cite{Zhai} evaluate it with the velocity of each segment. Doing the same in our Monte Carlo changes the peak
+intensity of graphite by at most $2.1\%$ (four beam energies from $10$ to $300$~keV, five thicknesses from $30$~nm to $1$~mm).
+(i) A Monte
+Carlo simulation follows each electron flight by flight and adds the Gaussian-smoothed emission~\eqref{eq:flight} of every flight,
+without any averaging formula; absorption is evaluated at the middle of the flight, and a flight whose line lies farther
+than $6\sigma+6\hbar/(T(1-\beta\uu\cdot\nn))$ from the recorded energies is skipped. With $4000$ electrons per thickness the sampling
+error of the selected peak bin is at most $0.7\%$ in the $64$ graphite cases, not counting the effect of choosing the largest
+bin; each point is one run with a fixed random seed. (ii) A deterministic solver integrates the
+linear transport equation for the density of electrons in depth, direction and path length, with the weight~\eqref{eq:weight}. (iii)
+The series~\eqref{eq:series}, with energy loss. Form factors are taken from~\cite{ITC}. No parameter is fitted to any X-ray data; the sample tilts used for the line yields in
+\cref{sec:amplitude} are those that~\cite{Zhai} obtained from their spectra, one pair of polar and azimuthal angles per sample in
+their Supplementary Table~4: $(9.5^\circ,120^\circ)$, $(13^\circ,120^\circ)$ and $(6.5^\circ,180^\circ)$ for the $29$, $76$ and
+$150$~nm films, and $(9.5^\circ,40^\circ)$ for the $1$~mm crystal.
+
+The remaining inputs are as follows. The lattice constants are $0.2461$ and $0.6708$~nm for graphite and $0.2504$ and $0.6661$~nm for
+h-BN. The screening parameter $\eta$ is one quarter of the square of Moli\`ere's screening angle, with the Thomas--Fermi radius
+$0.885\,Z^{-1/3}$ Bohr radii. The stopping power uses mean excitation energies of $76$, $78$ and $82$~eV and Joy--Luo constants
+$0.77$, $0.77$ and $0.78$ for boron, carbon and nitrogen. Electrons deeper than $14$ attenuation lengths, measured along the line of
+sight, are dropped. The attenuation coefficient is interpolated linearly in logarithms between the values of~\cite{NIST} at $1$,
+$1.5$, $2$ and $3$~keV. The detector width adds in quadrature two full widths at half maximum, $(2.52\,\eps+988)^{1/2}$~eV for the
+spectrometer, with the photon energy $\eps$ in eV, and $2\sqrt{2\ln2}/3$ times the acceptance times the derivative of the line energy
+with respect to the observation angle. For the fitted lengths, $I(l)$ is computed at sixteen thicknesses from $0.03L_1$ to $12L_1$,
+with $L_1$ the curvature length~\eqref{eq:L1}, as the maximum over a grid of $5$~eV steps, and $I_s(1-e^{-l/L})$ is fitted by least
+squares. The fluxes in a $10$~eV band carry no detector broadening.
+
+\subsection{Agreement of the three methods}\label{sec:methods}
+\Cref{fig:thickness} shows $I(l)$ at four beam energies, and \cref{fig:spectra} the spectra at $25$~keV. For graphite the median difference between
+the transport solver and the Monte Carlo is $0.5\%$. The largest differences, up to $11\%$, occur at thicknesses of about ten nanometres,
+where the length $\ell_b$ of~\eqref{eq:lb} is not small. The series replaces depth by path length and ignores escape through the faces. For
+$l>30$~nm it stays within $6.1\%$ of the Monte Carlo, and its fitted $I_s$ and $L$ are lower by at most $6\%$ and $9.1\%$. \Cref{fig:paths} shows why the curves saturate: an electron radiates into the line only while it still moves roughly
+along the beam.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig_thickness.pdf}
+\caption{Peak intensity against thickness for graphite: Monte Carlo (circles), transport solver (crosses) and the two-parameter fit
+$I_s(1-e^{-l/L})$ to the Monte Carlo (line). The dotted line marks $L$. Monte Carlo standard errors are smaller than the
+symbols.}\label{fig:thickness}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig_spectra.pdf}
+\caption{Spectra at $25$~keV for graphite films of four thicknesses: Monte Carlo (dots) and transport solver (lines), both with energy
+loss and absorption.}\label{fig:spectra}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig_paths.pdf}
+\caption{Sample trajectories of $25$~keV electrons in bulk graphite (projection on a plane through the beam), coloured by the
+azimuthal average of the emission weight relative to the beam direction. The dashed line is at depth $L$.}\label{fig:paths}
+\end{figure}
+
+\subsection{The interaction length}\label{sec:length}
+The Monte Carlo curves follow $I_s(1-e^{-l/L})$ with a root-mean-square misfit of at most $1.5\%$ of $I_s$ at all twenty energies from
+$10$ to $300$~keV. \Cref{fig:length} compares our $L$ with the simulated values read from Supplementary Fig.~9 of~\cite{Zhai}.
+The central readings differ from ours by at most about $9\%$ at every energy where we could read the published value ($17$ of the
+$20$ for graphite and $19$ for h-BN), with a median difference of $3\%$, over almost two decades in $L$; the reading itself is
+uncertain by about $3\%$. The data deposited for their Fig.~3a give one direct value: a fit to the curve of its inset, graphite at
+$25$~keV, gives $L=441$~nm, $4\%$ below our $459$~nm. No parameter is adjusted. The
+curvature length $L_1$ of~\eqref{eq:L1} has the same trend and lies between $0.70$ and $1.23$ times the fitted length. It
+overestimates at low energy and underestimates at intermediate energies, so it is a quick estimate rather than a replacement for the
+fit.
+
+These lengths belong to a detection bandwidth and acceptance. Replace the detector width, about $80$~eV at $25$~keV, by a $10$~eV
+window at the line. In graphite $L_s$ then falls from $726$ to $103$~nm at $25$~keV and from $21$~$\mu$m to $587$~nm at $300$~keV,
+and $L_1$ from $401$ to $92$~nm and from $5.8$~$\mu$m to $547$~nm. A monochromatised measurement should therefore saturate much sooner.
+The values quoted here are those for the energy-dispersive detector of~\cite{Zhai}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig_length.pdf}
+\caption{Interaction length $L$ against beam energy: Monte Carlo fit (solid), the curvature length $L_1$ (dashed) and the published
+simulated values of~\cite{Zhai} (squares, read from the published figure). Below, the ratio of published to our values, with a
+$10\%$ band.}\label{fig:length}
+\end{figure}
+
+\subsection{The local exponent}\label{sec:exponent}
+Pramanik \emph{et al.} measured and simulated films of about $35$ to $170$~nm at $11$ and $12$~kV, with photons near $690$~eV
+(Fig.~2d of~\cite{Pram}). At these energies our simulated curves give a secant exponent~\eqref{eq:secant} over $35$--$170$~nm of $0.77$
+and $0.79$, in line with the sublinear growth reported there. The value $3/4$ of~\cite{Pram} is an exponent on their interaction
+length and not on the thickness. The same window at $25$~keV gives $0.92$. The exponent is a property
+of where the window sits relative to $L$. \Cref{fig:exponent} shows the local exponent against thickness, and \cref{fig:map} its level
+lines over beam energy and thickness. The prediction is that films measured at $25$~keV over $35$--$170$~nm show almost linear
+growth, while the same films at $11$~keV beyond $1$~$\mu$m show a much flatter curve.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig_exponent.pdf}
+\caption{(a) The local exponent~\eqref{eq:local} of the exponential law. (b) The local exponent from the Monte Carlo simulation in
+graphite; the grey band is the window $35$--$170$~nm and the dotted line at $3/4$
+is for reference. At the thinnest films the exponent exceeds one,
+because the flight-by-flight sum lies below the path integral by the boundary term of \cref{thm:reduction}.}\label{fig:exponent}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig_map.pdf}
+\caption{Local exponent $d\ln I/d\ln l$ in graphite from the series~\eqref{eq:series} with energy loss, over beam energy and
+thickness, with level lines at $0.25$, $0.5$, $0.75$ and $0.9$. The dashed black line is the fitted $L$ of \cref{fig:length}. The red
+box marks $11$--$12$~keV and $35$--$170$~nm; the circles mark the three thin films of~\cite{Zhai} at $25$~keV.}\label{fig:map}
+\end{figure}
+
+\Cref{fig:weight} shows the ingredients. The azimuthal weight $\bar w$ falls off within a few tens of degrees of the beam, apart from
+bands at large angles, visible at $300$~keV, where the line returns to the detected energy. Its
+Legendre coefficients are not all positive, so no general inequality between $\Phi$ and $e^{-s/L_s}$ follows from
+\cref{prop:series}. In the cases computed, $\Phi(s)/w_{\rm b}$ stays on or above $e^{-s/L_s}$ over the plotted range;
+electrons that turn back into the radiating directions would have this effect.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig_weight.pdf}
+\caption{(a) The azimuthally averaged weight $\bar w$ against the angle $\vartheta$ between velocity and beam, in graphite. (b) Its
+average $\Phi(s)/w_{\rm b}$ along the path (solid) and $e^{-s/L_s}$ (dotted, same colours), with $s$ in units of the fitted
+$L$.}\label{fig:weight}
+\end{figure}
+
+\subsection{Comparison with the deposited data and the sign of the interference}\label{sec:amplitude}
+The level $I_s$ depends on the sign $\kappa$, while $L$ changes by at most $3.5\%$ between the two choices. By \cref{prop:sign} the
+sign is $+1$. Here we compare both signs with the calculations and measurements of~\cite{Zhai}. \Cref{fig:amplitude}a divides the
+published $I_s$, read from their Supplementary Fig.~9, by ours. With $\kappa=-1$ the ratio varies slowly with energy, from $1.41$
+at $10$~keV to $1.16$ at $300$~keV for graphite and from $1.36$ to $1.13$ for h-BN. With $\kappa=+1$ it rises from $0.47$ to
+$0.98$, close to one only at the highest energies. Their Supplementary Fig.~9 does not state the energy window of the intensity, and for h-BN the ratios with
+$\kappa=-1$ are $1.1$ to $1.4$ times those that follow from the deposited data below, which we regard as the firmer comparison.
+
+The authors deposited the data of their main figures~\cite{Data}, which allows a comparison without reading values from plots
+(\cref{fig:deposit}). As in~\cite{Zhai}, the band is centred on the peak of the emitted spectrum. The
+spectrum collected in the band is that of the flights themselves, with the exact line shape of a flight of finite duration and
+no broadening by the detector resolution or its acceptance angle. For h-BN at $300$~keV the
+calculated flux agrees with ours with $\kappa=-1$ within $4\%$ for films of $20$--$200$~nm, and within $7\%$ at all $42$
+deposited thicknesses from $20$~nm to $2$~mm. With $\kappa=+1$ ours is $14$--$26\%$ larger. For a $2$~mm target the agreement with
+$\kappa=-1$ is within $11\%$ at all twelve deposited beam energies from $10$ to $300$~keV. The band has to follow the peak. At
+$10$~keV the slowing of the electrons moves the emitted peak about $5$~eV below the resonance of an electron at the beam energy, and
+a band placed at that resonance collects about $1.4$ times less.
+
+For graphite neither sign reproduces the deposited calculation. For the peak intensity at $25$~keV the deposited values are
+$1.30$--$1.34$ times ours with $\kappa=-1$ at the seven thicknesses computed from $30$~nm to $10$~$\mu$m, and they lie below ours
+with $\kappa=+1$. The secant exponents of the
+deposited curve and of ours with $\kappa=-1$ agree within $0.02$ between consecutive thicknesses, so over this range the two are approximately
+proportional. We cannot account for it from the deposited data. In graphite at $300$~keV the deposited peak heights agree with
+those of our unbroadened spectrum with $\kappa=-1$ within $10\%$ at the five thicknesses computed up to $200$~nm. In thick
+samples they agree within $9\%$ at $10$, $20$, $30$ and $50$~keV. For thicker
+films at higher energies they are lower by up to $1.7$ times. The line is narrow there, and its height depends on how the line
+width is computed.
+
+With the sign of \cref{prop:sign} the curves against beam energy change their shape. For the thick h-BN target the flux in a
+$10$~eV band rises to a broad maximum between $30$ and $50$~keV and then falls, whereas with $\kappa=-1$ it rises throughout
+(\cref{fig:deposit}b), and the ratio of the two falls from $2.9$ at $10$~keV to $1.2$ at $300$~keV. An energy-dispersive detector
+does not resolve $10$~eV: its full width at half maximum is $57$~eV for the line at $10$~keV and $249$~eV at $300$~keV, so what it measures is the line
+yield. For the emitted spectrum, without broadening, integrated within
+$190$~eV of the line, the yield of the $2$~mm target with $\kappa=+1$ has a broad maximum near $125$~keV, and the
+yield at $300$~keV divided by that at $30$~keV is $1.12$; with $\kappa=-1$ this ratio is $2.13$. For the spectrum broadened by the
+detector and integrated within two full widths at half maximum on either side of the line the two ratios are $1.28$ and $2.39$. Such a measurement
+decides the sign without an absolute calibration. It needs the relative response of the detector between about $0.87$ and
+$2.6$~keV, which covers both integration windows, and the same integration window as the calculation.
+
+One possible origin of the difference is the sign of the charge. The bremsstrahlung coefficient of~\cite{Zhai} is written for an
+incident particle of general charge $q$, and with $q=-e$ their expressions also give amplitudes that add. We have not seen their
+program, where this can be checked directly. The constant factor in graphite is not explained by the sign.
+
+\Cref{fig:amplitude}b compares the line yields at $25$~keV, the emission integrated within $190$~eV of the peak, which does not
+depend on the line width. The yields of the calculated spectra of their Fig.~3b are $1.29$--$1.30$ times ours with $\kappa=-1$ for
+the three films and $1.46$ times ours for the $1$~mm sample. The measured yields, after subtraction of the deposited bremsstrahlung, lie between our two choices. They are
+$0.47$--$0.79$ of ours with $\kappa=+1$ and $1.30$--$1.72$ times ours with $\kappa=-1$, and neither choice gives the same ratio for
+all four. The measured yields also exceed the authors' own calculation for three of the four samples. Without a stated detection
+efficiency, and with the uncertainties of the film thickness and of the bremsstrahlung subtraction, these yields do not decide
+between the two signs. A measurement with a stated efficiency would be a second test.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig_deposit.pdf}
+\caption{Calculations of~\cite{Zhai} as deposited~\cite{Data} (squares) and ours with amplitudes added (solid) and subtracted
+(dashed), with no fitted parameter. In (a) and (b) the spectrum is not broadened by the detector or its
+acceptance; (c) includes the detector width. (a) Flux in a $10$~eV band about the emitted peak from h-BN at $300$~keV against thickness (their Fig.~4a). (b) The
+flux of a $2$~mm h-BN target against beam energy. (c) Peak intensity of graphite at $25$~keV against thickness (inset of their
+Fig.~3a). Below, the ratio of the deposited values to ours; the grey band is $\pm10\%$.}\label{fig:deposit}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.47\textwidth]{figs/fig_amplitude.pdf}\hfill
+\includegraphics[width=0.51\textwidth]{figs/fig_yield.pdf}
+\caption{(a) Published saturation intensity divided by ours, for amplitudes added ($\kappa=+1$) and subtracted ($\kappa=-1$). (b)
+Line yield at $25$~keV for graphite films with the published tilt angles: the calculated spectra of~\cite{Zhai}, ours for both
+signs and the measured spectra, from the deposited data~\cite{Data}.}\label{fig:amplitude}
+\end{figure}
+
+\subsection{Consequences for source design}\label{sec:design}
+The transport form replaces a trajectory simulation by the evaluation of~\eqref{eq:series} or by one solution of a transport
+equation. This makes it cheap to scan beam energy, material and geometry, and to optimise over them. For the thickness, in a given geometry and with a given
+detector, the exponential form gives a simple rule: $l=L$ reaches $63\%$ of the saturated intensity, $l=2L$ reaches $86\%$, and $l=3L$ reaches
+$95\%$, while the energy deposited in the film keeps growing with $l$. \Cref{fig:design} maps the intensity over beam energy and
+thickness. For films thinner than about $300$~nm the maximum lies at the lower end of the computed range, $10$~keV. The best beam
+energy then rises with thickness, to about $20$~keV at $1$~$\mu$m and $31$~keV at $3$~$\mu$m, and levels off near $35$~keV for thick
+films. These energies refer to the fixed geometry of \cref{sec:numerics} and to the bandwidth of that detector;
+a narrower window changes them, as it changes the lengths (\cref{sec:length}). Since saturation comes from the angular spread of the electrons, any
+change that keeps them in the radiating directions for longer raises the usable thickness: higher beam energy, a crystal of light
+elements, or an observation geometry whose weight $\bar w$ is broad in $\vartheta$. The length $L_1$ makes this quantitative before
+any simulation is run. The reduction uses only the Poisson character of the collisions and the incoherent sum of flights, so it applies
+to other reflections and materials, and to any other emission from flights
+of the single-frequency form~\eqref{eq:flight}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig_design.pdf}
+\caption{(a) Peak intensity in graphite over beam energy and thickness, from the series~\eqref{eq:series} with energy loss; the white
+line marks the best energy at each thickness. (b) The best energy against thickness.}\label{fig:design}
+\end{figure}
+
+\FloatBarrier
+\section{Open problems}\label{sec:open}
+\begin{enumerate}
+\item \emph{Energy loss.} \Cref{thm:reduction} assumes constant energy. With continuous slowing down the resonance drifts within a
+flight and the collision rate varies, so the expected yield of a flight no longer factors through an exponential law. Is there a bound
+of the same kind, with a length comparable to $\ell_b$?
+\item \emph{Coherence between flights.} The model adds flights incoherently, and the proof drops the cross terms from the start.
+Consecutive flights see the same periodic lattice, so their phases are not independent. How large are the cross terms when the mean
+free path is a few tens of nanometres?
+\item \emph{Shape of the thickness curve.} At a fixed photon energy $J$ need not be concave in $l$, even with the cut-off.
+Observe straight back, $\nn=-\uu_0$, with normal layers and $\kappa=+1$. For the unscattered beam every polarisation is orthogonal
+to both $\uu_0$ and $\gv$, so both amplitudes vanish and $w_{\rm b}=0$. A radiating flight has $|\uu\cdot\uu_0|\ge\mu_c/2$, so it
+stays in the film over a path at most $2l/\mu_c$, and there is one only after a collision on the first flight; hence $J(l)=O(l^2)$
+as $l\to0$. But $J(l)>0$, because the electron can scatter into a direction that radiates. A concave function with $J(0)=0$ and
+$J(l)/l\to0$ at $0$ cannot be positive. By continuity $J$ also fails to be concave for observation angles close to $180^\circ$.
+Is $J$ concave at line centre in the geometry of \cref{sec:numerics}?
+In the series
+$J_f'(l)=\Phi(l)e^{-\mu'l}$ decreases in the cases computed, but the negative Legendre coefficients of $\bar w$ rule out the direct
+argument through~\eqref{eq:series}.
+\item \emph{Depth against path length.} \Cref{prop:series} replaces depth by path length. Its proof closes each Legendre moment by
+rotation invariance, which fails once the faces enter: in the transport equation in depth, the streaming term couples each moment to
+its two neighbours. A quantitative bound on the error in terms of the transport mean free path would turn $L_1$ into a certified
+estimate.
+\item \emph{Optimal geometry.} Which observation angle and crystal tilt maximise the yield at a fixed thickness? The
+weight~\eqref{eq:weight} is explicit, but a change of $\theta_o$ or of the tilt moves both the amplitude and the resonance energy,
+and the arguments above compare thicknesses at a fixed geometry only; even $w_{\rm b}$ does not decide the order, since $L_s$ changes too.
+\item \emph{What the model leaves out.} \Cref{thm:reduction} takes a perfect crystal and collisions that change only the
+direction. Inelastic collisions enter the computations only through the continuous slowing down, and their deflections and the
+mosaic spread of real crystals would add further terms to the transport problem. How much do they shorten $L$?
+\end{enumerate}
+
+\section*{Data and code availability}
+The programs, in Python with numpy and scipy, the figure scripts and the simulated data are in the repository of this paper,
+\url{https://github.com/yspennstate/thickness-law-free-electron-xray}. A map of the research can be browsed in the
+\href{https://yspennstate.github.io/math-brain/}{Math Brain research atlas}. The Math Brain research methods are described
+at \url{https://github.com/yspennstate/math-brain-public}~\cite{MathBrainMethods}. The published values used for
+comparison are the data deposited by the authors of~\cite{Zhai} in~\cite{Data}, and, for the interaction length and the
+saturation intensity, values read from the Supplementary Figures of~\cite{Zhai}.
+
+\section*{Acknowledgments and funding}
+Y.S. was supported by the European Research Council under Horizon Europe (grant agreement No.~101041711), by the Simons
+Foundation Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the Israel
+Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia (BRAG Research Partnership).
+The project acknowledges computational resources provided in part by Google Cloud through its education credits program
+(credit 530550103). The work was organised within the author's Brain framework~\cite{BrainFramework}, and the Math Brain
+store of mathematical results~\cite{MathBrain} was searched for related statements. Claude (Anthropic) and OpenAI Codex agents helped with the work, as set out in the declaration below.
+
+\section*{Declaration of competing interest}
+Y.S. holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+Claude Sonnet 5.6 (Anthropic), an AI system working inside the author's research platform, the Brain
+framework~\cite{BrainFramework,MathBrain}, developed the proofs and programs and drafted the manuscript. Claude formulated and proved
+\cref{thm:reduction,thm:thickness,prop:series,prop:sign}, wrote the Monte Carlo, transport and series programs in Python, read published
+values from the figures and the deposited data of~\cite{Zhai,Data}, ran the computations and drew the figures. The emission amplitudes
+and the model of independent flights used here are those of Feranchuk, Ulyanenkov, Harada and Spence~\cite{Feranchuk} and of Zhai
+\emph{et al.}~\cite{Zhai}, and the expansion of multiple scattering in Legendre polynomials is that of Goudsmit, Saunderson and
+Lewis~\cite{GS,Lewis}. The author set the task and directed the work. The numerical results are floating-point computations and are evidence, not proofs. No proof assistant was used. The three numerical methods were implemented by the same system, so their agreement
+checks consistency rather than providing independent verification. Six further Claude agents then checked the manuscript and the programs. Five worked in separate sessions from written briefs: one recomputed the line yields with a separate program written from a specification, and four audited the manuscript, including the sign of
+\cref{prop:sign}, and checked the cited sources. The sixth coordinated the work and checked numbers quoted in the text against saved runs. An OpenAI Codex agent then reviewed the manuscript and checked it against the programs, the stored results and
+the published figures. Further Claude agents checked the final text. The text and programs were revised in light of these
+reports. No new experimental data were produced. The author takes responsibility for the content of the paper.
+
+\begin{appendices}
+\section{Proofs}\label{app:proofs}
+\subsection{Proof of Theorem~\texorpdfstring{\ref{thm:reduction}}{1.1}}\label{app:reduction}
+This is the proof of \cref{thm:reduction}. Let $\uu_j$ be the direction of the $j$th flight,\phantomsection\label{def:tau} $\tau_j$ its exponential free
+time of rate $\Gamma$, and $b_j\in(0,\infty]$ the time at which the straight line would reach a face of the film. The flight lasts
+$\tau_j\wedge b_j$, and the electron is gone if $b_j\le\tau_j$. Put
+\begin{equation}\label{eq:Xj}
+X_j=q(\uu_j)\int_{\mathbb R}K_\sigma(\eps-\eps')\,\Bigl|\int_0^{\tau_j\wedge b_j}
+e^{i(\eps'-\eps(\uu_j))(1-\beta\uu_j\cdot\nn)t/\hbar}dt\Bigr|^2d\eps',
+\end{equation}
+\phantomsection\label{def:Xj}with $X_j=0$ if the flight does not take place. We first compare the sum over the first $N$ flights with the path integral over the
+path that they cover. For a film of finite thickness, after each collision the electron leaves the film on the next flight with a
+probability bounded below, so the number of flights has finite expectation; both sides therefore stay finite as $N\to\infty$, and the
+bound passes to the limit.
+
+If $q(\uu_j)=0$ the flight contributes to neither side. Condition on everything before flight $j$; then $\uu_j$ and $b=b_j$ are fixed and $\tau=\tau_j$ is exponential. Write
+\begin{equation}\label{eq:rho}
+\rho=\sigma(1-\beta\uu_j\cdot\nn)/\hbar,\quad\Delta=(\eps-\eps(\uu_j))(1-\beta\uu_j\cdot\nn)/\hbar,\quad G(t)=e^{-\rho^2t^2/2}.
+\end{equation}
+\phantomsection\label{def:conv}The Gaussian convolution gives
+\begin{align*}
+\int K_\sigma(\eps-\eps')\Bigl|\int_0^Te^{i(\eps'-\eps(\uu_j))(1-\beta\uu_j\cdot\nn)t/\hbar}dt\Bigr|^2d\eps'
+&=\int_0^T\!\!\int_0^Te^{i\Delta(t-t')}G(t-t')\,dt\,dt'\\
+&=2\int_0^T(T-t)\cos(\Delta t)\,G(t)\,dt .
+\end{align*}
+Since $\E(\tau\wedge b-t)_+=(e^{-\Gamma t}-e^{-\Gamma b})/\Gamma$ for $t\le b$,
+\[
+\frac{\E X_j}{q}=\frac2\Gamma\int_0^b\cos(\Delta t)\,G(t)\,(e^{-\Gamma t}-e^{-\Gamma b})\,dt .
+\]
+On the other hand $\E(\tau\wedge b)=(1-e^{-\Gamma b})/\Gamma$, and the Fourier form of the Voigt profile gives
+\[
+\frac{v\,w(\uu_j)\,\E(\tau\wedge b)}{q}=\frac2\Gamma\,(1-e^{-\Gamma b})\int_0^\infty\cos(\Delta t)\,G(t)\,e^{-\Gamma t}\,dt .
+\]
+The difference of the two right-hand sides is
+\[
+-\frac2\Gamma\Bigl[e^{-\Gamma b}\int_0^b\cos(\Delta t)G(t)(1-e^{-\Gamma t})\,dt
++(1-e^{-\Gamma b})\int_b^\infty\cos(\Delta t)G(t)e^{-\Gamma t}\,dt\Bigr].
+\]
+Use $1-e^{-\Gamma t}\le\Gamma t$ in the first integral. In the second integral one has $e^{-\Gamma t}\le e^{-\Gamma b}$ and
+$1-e^{-\Gamma b}\le\Gamma b\le\Gamma t$. The modulus is then at most $2e^{-\Gamma b}\int_0^\infty tG(t)\,dt=2e^{-\Gamma b}/\rho^2$.
+
+Now $e^{-\Gamma b}$ is the conditional probability that flight $j$ ends on a face, and at most one flight of a trajectory does so.
+Hence the sum over $j\le N$ of the expectations of $2q(\uu_j)e^{-\Gamma b_j}/\rho_j^2$, over the flights that take place, is at most
+the expectation of $2q(\uu_*)/\rho_*^2$ over the electrons that leave the film, which is the bound in~\eqref{eq:reduction}. Here
+$\rho_j$ is the value of $\rho$ for flight $j$, and $\rho_*$ that for the last flight. Finally
+$\sum_j\E\,v\,w(\uu_j)(\tau_j\wedge b_j)=\E\int_0^{s_*}w(\uu(s))\,ds$. If all $b_j=\infty$ every error term vanishes.
+\qed
+
+\subsection{Proof of Theorem~\texorpdfstring{\ref{thm:thickness}}{4.1}}\label{app:thickness}
+This is the proof of \cref{thm:thickness}. Use the same collision times and deflections for every $l$. Then $S_l$ is nondecreasing in
+$l$ and the integrand does not depend on $l$, which gives monotonicity; the bound is clear and $S_0=0$. For fixed $l$ a scattered
+trajectory turns exactly at depth $l$ with probability zero, so $S_l$ is almost surely continuous at $l$, and $J$ is continuous by
+dominated convergence. For~\eqref{eq:slope}, the probability of a collision before depth $l$ is at most $l/\min\lambda$. On the
+complementary event $z(s)=s$ and the integral over $[0,l]$ equals $w_{\rm b}l+o(l)$. After a first collision at depth\phantomsection\label{def:zone} $z_1\le l$ the path
+length that can still be counted is at most the length of $\{s\le S: z(s)\in[0,l]\}$, hence at most that of $\{s\le S:
+|z(s)-z_1|\le l\}$. A flight of direction $\uu$ spends at most a length $\min(S,2l/|\uu\cdot\uu_0|)$ in this set.
+The direction of a flight after a collision has a bounded density, so the probability that $|\uu\cdot\uu_0|<\sqrt{l/S}$ is at
+most a constant times $\sqrt{l/S}$, and the expected length is therefore at most a constant times $\sqrt{lS}$ for each flight,
+uniformly in $z_1$.
+The expected number of flights before $S$ is bounded. The contribution of the scattered paths is therefore $O(l^{3/2})=o(l)$. Finally $J(l)$ increases to a finite limit, so
+$p(l,2l)\to0$ as $l\to\infty$, while~\eqref{eq:slope} gives $p(l,2l)\to1$ as $l\to0$.
+\qed
+
+\subsection{Proof of Proposition~\texorpdfstring{\ref{prop:series}}{4.2}}\label{app:series}
+This proves \cref{prop:series}. The law of $\uu(s)$ is symmetric about the beam, so $\Phi(s)=\E\,\bar w(\uu(s)\cdot\uu_0)$. By
+rotation invariance of the collisions $\E\,P_n(\uu(s)\cdot\uu_0)=e^{-\nu_ns}$~\cite{GS,Lewis}. Expanding $\bar w$ in Legendre
+polynomials and integrating term by term gives~\eqref{eq:series}. The generator of the direction process applied to $\bar w$ at the
+beam direction is $n_a\int(\bar w(\cos\chi)-w_{\rm b})\,d\sigma_a(\chi)$, which is $\Phi'(0)$ and equals $-w_{\rm b}/L_s$ if $w_{\rm b}>0$. Then $J_f'(0)=\Phi(0)=w_{\rm b}$ and
+$J_f''(0)=\Phi'(0)-\mu'\Phi(0)$.
+\qed
+
+\subsection{Proof of Proposition~\texorpdfstring{\ref{prop:sign}}{2.1}}\label{app:sign}
+This proves \cref{prop:sign}. We compute the current that each part of the system contributes, for an electron of charge $-e$ whose
+unperturbed path is $\vv t$. The electrostatic potential of the screened nuclei has the Fourier component\phantomsection\label{def:phig}
+$\varphi_g\,e^{-i\gv\cdot\mathbf r}$ with $\varphi_g=e(Z_g-f_g)/(\epsilon_0Vg^2)$, and the number density of the crystal electrons has
+the component $(f_g/V)e^{-i\gv\cdot\mathbf r}$.
+
+\phantomsection\label{def:force}\emph{Bremsstrahlung.} The force on the incident electron is $\mathbf F=-ie\varphi_g\,\gv\,e^{-i\gv\cdot\mathbf r}$, and its
+acceleration is $(\mathbf F-\vv(\vv\cdot\mathbf F)/c^2)/(m_e\gamma)$. On the path $\vv t$ this oscillates as $e^{-i(\vv\cdot\gv)t}$.
+Hence the changes\phantomsection\label{def:gperp} of velocity and position are
+\[
+\delta\vv=\frac{e\varphi_g\,\gv_\perp}{m_e\gamma\,(\vv\cdot\gv)},\qquad\delta\mathbf r=\frac{ie\varphi_g\,\gv_\perp}{m_e\gamma\,
+(\vv\cdot\gv)^2},\qquad\gv_\perp=\gv-\frac{\vv(\vv\cdot\gv)}{c^2},
+\]
+with the factor $e^{-i(\vv\cdot\gv)t}$ omitted. The current\phantomsection\label{def:jcur} at wave vector $\kv$ and frequency
+$\omega=(\kv+\gv)\cdot\vv$ is $\mathbf j=-e\,[\delta\vv-i(\kv\cdot\delta\mathbf r)\,\vv]$, up to the factor of the delta function in
+frequency. Since $\pe\cdot\gv_\perp=\{\gv;\pe\}$ and $\kv\cdot\gv_\perp=\{\kv;\gv\}$, this gives
+$\pe\cdot\mathbf j=-e\,A^{\rm B}_{\pe}$. The frequency condition is~\eqref{eq:resonance}.
+
+\emph{Parametric part.} The field of the moving electron at wave vector $\kv'=\kv+\gv$ and frequency
+$\omega$\phantomsection\label{def:efield} is $\boldsymbol{\mathcal E}=-i(\kv'-\omega\vv/c^2)\,\varphi$, where
+$\varphi=-e/(\epsilon_0(k'^2-\omega^2/c^2))$ and $k'^2-\omega^2/c^2=2\kv\cdot\gv+g^2$. A free crystal electron acquires the velocity
+$-ie\boldsymbol{\mathcal E}/(m_e\omega)$. Together with the density component of wave vector $-\gv$ this gives a current at wave vector
+$\kv$ equal to $\mathbf j=ie^2f_g\,\boldsymbol{\mathcal E}/(m_e\omega V)$. Since $\pe\cdot\kv=0$, it follows that
+$\pe\cdot\mathbf j=-e\,A^{\rm P}_{\pe}$.
+
+The two currents radiate coherently, and their sum is $-e\,(A^{\rm P}_{\pe}+A^{\rm B}_{\pe})$. Hence $\kappa=+1$. For $\beta\to0$
+one has $\omega\approx\vv\cdot\gv$ and $\kv\cdot\gv\ll g^2$, and both amplitudes become
+$e^2(\gv\cdot\pe)/(\epsilon_0m_eVg^2\omega)$, times $f_g$ and $Z_g-f_g$, so that the sum is proportional to $Z_g$.
+\qed
+
+\end{appendices}
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{Zhai} Q.~Zhai, N.~Pramanik, R.~Duan, S.~Huang, Z.~Liu and L.~J.~Wong, \emph{Enhanced tunable X-rays from bulk crystals driven
+by table-top free electron energies}, Nat. Commun. 16 (2025), 11218. \url{https://doi.org/10.1038/s41467-025-66063-6}.
+\bibitem{Pram} N.~Pramanik, S.~Huang, R.~Duan, Q.~Zhai, M.~Go, C.~Boothroyd, Z.~Liu and L.~J.~Wong, \emph{Fundamental scaling laws of
+water-window X-rays from free-electron-driven van der Waals structures}, Nat. Photonics 18 (2024), 1203--1211.
+arXiv:2408.08509.
+\bibitem{Uberall} H.~\"Uberall, \emph{High-energy interference effect of bremsstrahlung and pair production in crystals}, Phys. Rev.
+103 (1956), 1055--1067.
+\bibitem{TerMik} M.~L.~Ter-Mikaelian, \emph{High-Energy Electromagnetic Processes in Condensed Media}, Wiley-Interscience, New York,
+1972.
+\bibitem{BFU} V.~G.~Baryshevsky, I.~D.~Feranchuk and A.~P.~Ulyanenkov, \emph{Parametric X-Ray Radiation in Crystals}, Springer Tracts
+in Modern Physics, Springer, Berlin, 2005.
+\bibitem{WongSource} L.~J.~Wong, I.~Kaminer, O.~Ilic, J.~D.~Joannopoulos and M.~Solja\v{c}i\'c, \emph{Towards graphene plasmon-based
+free-electron infrared to X-ray sources}, Nat. Photonics 10 (2016), 46--52.
+\bibitem{Shentcis} M.~Shentcis, A.~K.~Budniak, X.~Shi, R.~Dahan, Y.~Kurman, M.~Kalina, H.~Herzig Sheinfux, M.~Blei, M.~K.~Svendsen,
+Y.~Amouyal, S.~Tongay, K.~S.~Thygesen, F.~H.~L.~Koppens, E.~Lifshitz, F.~J.~Garc\'ia de Abajo, L.~J.~Wong and I.~Kaminer,
+\emph{Tunable free-electron X-ray radiation from van der Waals materials}, Nat. Photonics 14 (2020), 686--692.
+\bibitem{Huang} S.~Huang, R.~Duan, N.~Pramanik, J.~S.~Herrin, C.~Boothroyd, Z.~Liu and L.~J.~Wong, \emph{Quantum recoil in
+free-electron interactions with atomic lattices}, Nat. Photonics 17 (2023), 224--230.
+\bibitem{Drouin} D.~Drouin, A.~R.~Couture, D.~Joly, X.~Tastet, V.~Aimez and R.~Gauvin, \emph{CASINO V2.42: a fast and easy-to-use
+modeling tool for scanning electron microscopy and microanalysis users}, Scanning 29 (2007), 92--101.
+\bibitem{Potylitsin} A.~P.~Potylitsin, \emph{Influence of beam divergence and crystal mosaic structure upon parametric X-ray radiation
+characteristics}, 1998. arXiv:cond-mat/9802279.
+\bibitem{ShulgaTabrizi} N.~F.~Shul'ga and M.~Tabrizi, \emph{Method of functional integration in the problem of line width of
+parametric X-ray relativistic electron radiation in a crystal}, Phys. Lett. A 308 (2003), 467--470. arXiv:physics/0311017.
+\bibitem{Batrakov} K.~Batrakov, \emph{Multiple scattering and PXR: kinematical suppression of multiple scattering influence on PXR and
+dynamical shift of diffraction peaks}, 2006. arXiv:physics/0607181.
+\bibitem{Feranchuk} I.~D.~Feranchuk, A.~Ulyanenkov, J.~Harada and J.~C.~H.~Spence, \emph{Parametric x-ray radiation and coherent
+bremsstrahlung from nonrelativistic electrons in crystals}, Phys. Rev. E 62 (2000), 4225--4234.
+\bibitem{FerUl} I.~D.~Feranchuk and A.~Ulyanenkov, \emph{Interference of parametric X-ray and coherent Bremsstrahlung radiation
+from nonrelativistic electrons: application to the phase analysis in crystallography}, Acta Crystallogr. A 57 (2001), 283--289.
+\bibitem{Blazhevich} S.~V.~Blazhevich, G.~L.~Bochek, V.~B.~Gavrikov, V.~I.~Kulibaba, N.~I.~Maslov, N.~N.~Nasonov,
+B.~H.~Pyrogov, A.~G.~Safronov and A.~V.~Torgovkin, \emph{First observation of interference between parametric X-ray and
+coherent bremsstrahlung}, Phys. Lett. A 195 (1994), 210--212.
+\bibitem{Morok} V.~V.~Morokhovskyi, J.~Freudenberger, H.~Genz, V.~L.~Morokhovskii, A.~Richter and J.~P.~F.~Sellschop,
+\emph{Theoretical description and experimental detection of the interference between parametric X radiation and coherent
+bremsstrahlung}, Phys. Rev. B 61 (2000), 3347--3352.
+\bibitem{KorolSol} A.~V.~Korol and A.~V.~Solov'yov, \emph{Polarizational bremsstrahlung in non-relativistic collision},
+arXiv:physics/0412103 (2004).
+\bibitem{BarExp} V.~G.~Baryshevsky, K.~G.~Batrakov, I.~D.~Feranchuk, A.~A.~Gurinovich, A.~O.~Grubich, A.~S.~Lobko, A.~A.~Rouba,
+A.~F.~Tarnopolsky, P.~F.~Safronov, V.~I.~Stolyarsky and A.~P.~Ulyanenkov, \emph{Experiments with parametric X-ray radiation (PXR)
+from non-relativistic electrons}, arXiv:physics/0507036 (2005).
+\bibitem{Lobko} A.~Lobko and O.~Lugovskaya, \emph{X-ray source based on the parametric X-rays}, arXiv:physics/0509015 (2005).
+\bibitem{Data} Q.~Zhai, N.~Pramanik, R.~Duan, S.~Huang, Z.~Liu and L.~J.~Wong, \emph{Related data for: Enhanced tunable X-rays from
+bulk crystals driven by table-top free electron energies}, DR-NTU (Data), 2025, doi:10.21979/N9/WZAMZ0.
+\bibitem{Moliere} G.~Moli\`ere, \emph{Theorie der Streuung schneller geladener Teilchen I}, Z. Naturforsch. A 2 (1947), 133--145.
+\bibitem{JoyLuo} D.~C.~Joy and S.~Luo, \emph{An empirical stopping power relationship for low-energy electrons}, Scanning 11 (1989),
+176--180.
+\bibitem{GS} S.~Goudsmit and J.~L.~Saunderson, \emph{Multiple scattering of electrons}, Phys. Rev. 57 (1940), 24--29.
+\bibitem{Lewis} H.~W.~Lewis, \emph{Multiple scattering in an infinite medium}, Phys. Rev. 78 (1950), 526--529.
+\bibitem{NIST} J.~H.~Hubbell and S.~M.~Seltzer, \emph{Tables of X-ray mass attenuation coefficients and mass energy-absorption
+coefficients}, NISTIR 5632, National Institute of Standards and Technology, 1995.
+\bibitem{ITC} E.~Prince (ed.), \emph{International Tables for Crystallography}, Vol.~C, third edition, Kluwer, Dordrecht, 2004,
+Table 6.1.1.4.
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, commit f9dc6dbf, 2026.
+\url{https://github.com/yspennstate/brain-framework-public}.
+\bibitem{MathBrainMethods} Y.~Shmalo, \emph{Math Brain research methods}, public software repository, 2026.
+\url{https://github.com/yspennstate/math-brain-public}.
+\bibitem{MathBrain} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026.
+\url{https://doi.org/10.5281/zenodo.24150837}.
+\end{thebibliography}
+
+\input{notation}
+\end{document}
